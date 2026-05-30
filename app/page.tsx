@@ -2,11 +2,13 @@
 import { useState } from 'react';
 
 export default function Home() {
-  const [tasks, setTasks] = useState([]);
-  const [task, setTask] = useState("");
-  const [error, setError] = useState("");
+  // 1. Tell TypeScript that tasks is an array of strings
+  const [tasks, setTasks] = useState<string[]>([]);
+  const [task, setTask] = useState<string>("");
+  const [error, setError] = useState<string>("");
 
-  const handlesubmit = (e) => {
+  // 2. Add the correct React FormEvent type to 'e'
+  const handlesubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (task.trim() === "") {
       setError("Task is required");
@@ -17,8 +19,8 @@ export default function Home() {
     }
   };
 
-  //splice method
-  const handleRemoveTask = (indexToRemove) => {
+  // 3. Tell TypeScript that indexToRemove is a number
+  const handleRemoveTask = (indexToRemove: number) => {
     const updatedTasks = [...tasks];
     updatedTasks.splice(indexToRemove, 1);
     setTasks(updatedTasks);
@@ -28,9 +30,7 @@ export default function Home() {
 
   return (
     <div className="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-black flex min-h-screen items-center justify-center p-6">
-      {/* 1. Linear Gradient Background applied to the outer div above */}
 
-      {/* 2. Single Container Box */}
       <div className="bg-white/90 backdrop-blur-md w-full max-w-xl p-8 rounded-2xl shadow-2xl flex flex-col items-center">
 
         <h1 className="text-5xl font-extrabold bg-amber-400 p-3 rounded-xl shadow-md text-center w-full max-w-sm">
@@ -52,7 +52,6 @@ export default function Home() {
           </button>
         </form>
 
-        {/* Divider line inside the container */}
         <hr className="border-gray-200 w-full my-8" />
 
         <div className="w-full">
