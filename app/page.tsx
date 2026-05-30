@@ -1,65 +1,85 @@
-import Image from "next/image";
+"use client"
+import { useState } from 'react';
 
 export default function Home() {
+  const [tasks, setTasks] = useState([]);
+  const [task, setTask] = useState("");
+  const [error, setError] = useState("");
+
+  const handlesubmit = (e) => {
+    e.preventDefault();
+    if (task.trim() === "") {
+      setError("Task is required");
+    } else {
+      setError("");
+      setTasks((prevTasks) => [...prevTasks, task.trim()]);
+      setTask("");
+    }
+  };
+
+  //splice method
+  const handleRemoveTask = (indexToRemove) => {
+    const updatedTasks = [...tasks];
+    updatedTasks.splice(indexToRemove, 1);
+    setTasks(updatedTasks);
+
+    alert("Task finished!");
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-black flex min-h-screen items-center justify-center p-6">
+      {/* 1. Linear Gradient Background applied to the outer div above */}
+
+      {/* 2. Single Container Box */}
+      <div className="bg-white/90 backdrop-blur-md w-full max-w-xl p-8 rounded-2xl shadow-2xl flex flex-col items-center">
+
+        <h1 className="text-5xl font-extrabold bg-amber-400 p-3 rounded-xl shadow-md text-center w-full max-w-sm">
+          To Do List
+        </h1>
+
+        <form onSubmit={handlesubmit} className="flex flex-col mt-10 text-3xl items-center justify-center w-full">
+          <label className="font-semibold text-gray-800">Enter your task</label>
+          {error && <p className="text-red-600 text-lg font-medium mt-2">⚠️ {error}</p>}
+          <input
+            type="text"
+            value={task}
+            onChange={(e) => setTask(e.target.value)}
+            className="bg-white mt-4 border-2 border-gray-300 focus:border-purple-500 outline-none p-3 rounded-xl text-xl w-full transition-all"
+            placeholder="What's next?"
+          />
+          <button type="submit" className="bg-purple-600 hover:bg-purple-700 text-white font-bold mt-4 w-full p-3 rounded-xl shadow-md transition-all active:scale-[0.98] text-xl">
+            + ADD New Task
+          </button>
+        </form>
+
+        {/* Divider line inside the container */}
+        <hr className="border-gray-200 w-full my-8" />
+
+        <div className="w-full">
+          <h2 className="text-2xl font-bold mb-4 text-center text-gray-700">
+            My Tasks (Click to Finish):
+          </h2>
+
+          {tasks.length === 0 ? (
+            <p className="text-lg text-gray-500 text-center py-4">No tasks added yet!</p>
+          ) : (
+            <ul className="flex flex-col gap-3 max-h-64 overflow-y-auto pr-1">
+              {tasks.map((individualTask, index) => (
+                <li
+                  key={index}
+                  onClick={() => handleRemoveTask(index)}
+                  className="bg-gray-50 hover:bg-red-50 text-xl p-4 rounded-xl shadow border-l-8 border-amber-400 cursor-pointer transition-all flex justify-between items-center break-all"
+                  title="Click to mark as finished"
+                >
+                  <span>{individualTask}</span>
+                  <span className="text-xs text-gray-400 opacity-0 hover:opacity-100 transition-opacity">Done?</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+      </div>
+    </div >
   );
 }
